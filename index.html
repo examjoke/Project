@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VaxBook – Vaccination Booking Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-brand">
+        <span class="brand-icon">💉</span>
+        <span class="brand-name">VaxBook</span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li>
+          <a href="#home" class="nav-link active" onclick="showPage('home')"
+            >Home</a
+          >
+        </li>
+        <li>
+          <a href="#" class="nav-link" onclick="showPage('login')">Login</a>
+        </li>
+        <li>
+          <a href="#" class="nav-link" onclick="showPage('register')"
+            >Register</a
+          >
+        </li>
+        <li>
+          <a href="#" class="nav-link nav-cta" onclick="showPage('booking')"
+            >Book Now</a
+          >
+        </li>
+      </ul>
+      <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </nav>
+
+    <!-- ===== HOME PAGE ===== -->
+    <div id="page-home" class="page active">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-bg">
+          <div class="orb orb1"></div>
+          <div class="orb orb2"></div>
+          <div class="orb orb3"></div>
+          <div class="grid-overlay"></div>
+        </div>
+        <div class="hero-content">
+          <div class="hero-badge">🛡️ Trusted Vaccination Platform</div>
+          <h1 class="hero-title">
+            Your Health,<br />
+            <span class="gradient-text">Simplified.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Book your vaccination appointments in seconds. Choose your vaccine,
+            pick your slot, and stay protected — all from one seamless platform.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="showPage('register')">
+              Get Started Free
+            </button>
+            <button class="btn-ghost" onclick="scrollToSection('how-it-works')">
+              How it Works ↓
+            </button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>50K+</strong><span>Appointments Booked</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+              <strong>12+</strong><span>Vaccine Types</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat"><strong>99.8%</strong><span>Uptime</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="card-float card-main">
+            <div class="card-header-row">
+              <div class="card-avatar">👨‍⚕️</div>
+              <div>
+                <div class="card-title">Appointment Confirmed</div>
+                <div class="card-sub">Today, 10:30 AM</div>
+              </div>
+              <div class="badge-green">✓</div>
+            </div>
+            <div class="card-vaccine-row">
+              <span class="vaccine-tag">COVID-19 Booster</span>
+              <span class="vaccine-tag">Pfizer</span>
+            </div>
+            <div class="card-location">📍 City Health Clinic, Block 3</div>
+          </div>
+          <div class="card-float card-mini card-mini-1">
+            <span>💉</span> Next dose in <strong>6 months</strong>
+          </div>
+          <div class="card-float card-mini card-mini-2">
+            <span>✅</span> Slot Available
+          </div>
+          <div class="card-float card-mini card-mini-3">
+            <span>🔔</span> Reminder Set
+          </div>
+        </div>
+      </section>
+
+      <!-- How it Works -->
+      <section class="section" id="how-it-works">
+        <div class="section-label">Simple Process</div>
+        <h2 class="section-title">Book in 3 Easy Steps</h2>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-number">01</div>
+            <div class="step-icon">📝</div>
+            <h3>Create Account</h3>
+            <p>
+              Register with your basic details. It takes less than 2 minutes to
+              set up your profile.
+            </p>
+          </div>
+          <div class="step-connector">→</div>
+          <div class="step-card">
+            <div class="step-number">02</div>
+            <div class="step-icon">📅</div>
+            <h3>Pick a Slot</h3>
+            <p>
+              Choose your preferred vaccine type, date, and time slot from
+              real-time availability.
+            </p>
+          </div>
+          <div class="step-connector">→</div>
+          <div class="step-card">
+            <div class="step-number">03</div>
+            <div class="step-icon">✅</div>
+            <h3>Get Vaccinated</h3>
+            <p>
+              Arrive at your scheduled time and receive your vaccination. No
+              waiting, no hassle.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vaccines Section -->
+      <section class="section section-dark" id="vaccines">
+        <div class="section-label">Available Vaccines</div>
+        <h2 class="section-title">What We Offer</h2>
+        <div class="vaccines-grid">
+          <div class="vaccine-card" style="--accent: #4ade80">
+            <div class="vaccine-icon">🦠</div>
+            <h3>COVID-19</h3>
+            <p>Pfizer, Moderna, Johnson & Johnson boosters available</p>
+            <div class="vaccine-status available">Available</div>
+          </div>
+          <div class="vaccine-card" style="--accent: #60a5fa">
+            <div class="vaccine-icon">🤧</div>
+            <h3>Influenza</h3>
+            <p>Seasonal flu vaccine updated for current strains</p>
+            <div class="vaccine-status available">Available</div>
+          </div>
+          <div class="vaccine-card" style="--accent: #f472b6">
+            <div class="vaccine-icon">🧫</div>
+            <h3>Hepatitis B</h3>
+            <p>3-dose series for complete protection</p>
+            <div class="vaccine-status available">Available</div>
+          </div>
+          <div class="vaccine-card" style="--accent: #fb923c">
+            <div class="vaccine-icon">💊</div>
+            <h3>Typhoid</h3>
+            <p>Recommended for travel and high-risk areas</p>
+            <div class="vaccine-status limited">Limited Slots</div>
+          </div>
+          <div class="vaccine-card" style="--accent: #a78bfa">
+            <div class="vaccine-icon">🔬</div>
+            <h3>MMR</h3>
+            <p>Measles, Mumps and Rubella combined vaccine</p>
+            <div class="vaccine-status available">Available</div>
+          </div>
+          <div class="vaccine-card" style="--accent: #34d399">
+            <div class="vaccine-icon">🩺</div>
+            <h3>Polio</h3>
+            <p>IPV booster for adults and children</p>
+            <div class="vaccine-status available">Available</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section class="section" id="features">
+        <div class="section-label">Why VaxBook</div>
+        <h2 class="section-title">Built for You</h2>
+        <div class="features-grid">
+          <div class="feature-item">
+            <div class="feature-icon">⚡</div>
+            <h3>Instant Booking</h3>
+            <p>
+              Real-time slot availability with instant confirmation. No phone
+              calls needed.
+            </p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🔒</div>
+            <h3>Secure & Private</h3>
+            <p>
+              Your health data is encrypted and protected. We never share your
+              information.
+            </p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">📱</div>
+            <h3>Mobile Ready</h3>
+            <p>
+              Book from any device, anywhere. Fully responsive design for
+              seamless use.
+            </p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">📊</div>
+            <h3>Booking History</h3>
+            <p>
+              Track all your past and upcoming appointments in one dashboard.
+            </p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🔔</div>
+            <h3>Reminders</h3>
+            <p>
+              Automatic reminders for upcoming appointments so you never miss a
+              dose.
+            </p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🌐</div>
+            <h3>Cloud Powered</h3>
+            <p>Powered by Neon PostgreSQL — always fast, always available.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Section -->
+      <section class="section cta-section">
+        <div class="cta-content">
+          <h2>Ready to Get Protected?</h2>
+          <p>
+            Join thousands of people who trust VaxBook for their vaccination
+            needs.
+          </p>
+          <button class="btn-primary btn-large" onclick="showPage('register')">
+            Book Your Appointment
+          </button>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="footer-brand">
+          <span class="brand-icon">💉</span>
+          <span class="brand-name">VaxBook</span>
+        </div>
+        <p class="footer-text">
+          © 2025 VaxBook. All rights reserved. Built with ❤️ for public health.
+        </p>
+      </footer>
+    </div>
+
+    <!-- ===== LOGIN PAGE ===== -->
+    <div id="page-login" class="page">
+      <div class="auth-container">
+        <div class="auth-left">
+          <div class="auth-left-content">
+            <div
+              class="auth-brand"
+              onclick="showPage('home')"
+              style="cursor: pointer"
+            >
+              <span class="brand-icon">💉</span>
+              <span class="brand-name">VaxBook</span>
+            </div>
+            <h2>Welcome back.</h2>
+            <p>
+              Login to manage your vaccination appointments and stay on track
+              with your health goals.
+            </p>
+            <div class="auth-features">
+              <div class="auth-feature">✅ View upcoming appointments</div>
+              <div class="auth-feature">✅ Book new slots instantly</div>
+              <div class="auth-feature">✅ Access vaccination history</div>
+            </div>
+          </div>
+          <div class="auth-bg-circles">
+            <div class="auth-circle c1"></div>
+            <div class="auth-circle c2"></div>
+          </div>
+        </div>
+        <div class="auth-right">
+          <div class="auth-form-box">
+            <h2 class="form-title">Sign In</h2>
+            <p class="form-subtitle">
+              Don't have an account?
+              <a href="#" onclick="showPage('register')">Register here</a>
+            </p>
+
+            <div id="login-error" class="alert alert-error hidden"></div>
+            <div id="login-success" class="alert alert-success hidden"></div>
+
+            <div class="form-group">
+              <label>Email Address</label>
+              <div class="input-wrapper">
+                <span class="input-icon">📧</span>
+                <input
+                  type="email"
+                  id="login-email"
+                  placeholder="you@example.com"
+                  class="form-input"
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <div class="input-wrapper">
+                <span class="input-icon">🔒</span>
+                <input
+                  type="password"
+                  id="login-password"
+                  placeholder="Enter your password"
+                  class="form-input"
+                />
+                <button
+                  class="toggle-password"
+                  onclick="togglePassword('login-password', this)"
+                >
+                  👁️
+                </button>
+              </div>
+            </div>
+            <div class="form-row">
+              <label class="checkbox-label">
+                <input type="checkbox" /> Remember me
+              </label>
+              <a href="#" class="form-link">Forgot password?</a>
+            </div>
+            <button class="btn-primary btn-full" onclick="handleLogin()">
+              Sign In
+            </button>
+            <div class="divider"><span>or continue with</span></div>
+            <div class="social-buttons">
+              <button class="social-btn">🇬 Google</button>
+              <button class="social-btn">🍎 Apple</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== REGISTER PAGE ===== -->
+    <div id="page-register" class="page">
+      <div class="auth-container">
+        <div class="auth-left auth-left-green">
+          <div class="auth-left-content">
+            <div
+              class="auth-brand"
+              onclick="showPage('home')"
+              style="cursor: pointer"
+            >
+              <span class="brand-icon">💉</span>
+              <span class="brand-name">VaxBook</span>
+            </div>
+            <h2>Join VaxBook.</h2>
+            <p>
+              Create your free account and take control of your vaccination
+              journey today.
+            </p>
+            <div class="auth-features">
+              <div class="auth-feature">🛡️ Secure account creation</div>
+              <div class="auth-feature">📅 Instant slot booking</div>
+              <div class="auth-feature">📋 Digital health records</div>
+            </div>
+          </div>
+          <div class="auth-bg-circles">
+            <div class="auth-circle c1"></div>
+            <div class="auth-circle c2"></div>
+          </div>
+        </div>
+        <div class="auth-right">
+          <div class="auth-form-box">
+            <h2 class="form-title">Create Account</h2>
+            <p class="form-subtitle">
+              Already have an account?
+              <a href="#" onclick="showPage('login')">Sign in</a>
+            </p>
+
+            <div id="register-error" class="alert alert-error hidden"></div>
+            <div id="register-success" class="alert alert-success hidden"></div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>First Name</label>
+                <input
+                  type="text"
+                  id="reg-fname"
+                  placeholder="John"
+                  class="form-input"
+                />
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input
+                  type="text"
+                  id="reg-lname"
+                  placeholder="Doe"
+                  class="form-input"
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <div class="input-wrapper">
+                <span class="input-icon">📧</span>
+                <input
+                  type="email"
+                  id="reg-email"
+                  placeholder="you@example.com"
+                  class="form-input"
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <div class="input-wrapper">
+                <span class="input-icon">📱</span>
+                <input
+                  type="tel"
+                  id="reg-phone"
+                  placeholder="+91 9876543210"
+                  class="form-input"
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Date of Birth</label>
+              <input type="date" id="reg-dob" class="form-input" />
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <div class="input-wrapper">
+                <span class="input-icon">🔒</span>
+                <input
+                  type="password"
+                  id="reg-password"
+                  placeholder="Min 8 characters"
+                  class="form-input"
+                />
+                <button
+                  class="toggle-password"
+                  onclick="togglePassword('reg-password', this)"
+                >
+                  👁️
+                </button>
+              </div>
+              <div class="password-strength" id="password-strength"></div>
+            </div>
+            <div class="form-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="reg-terms" /> I agree to the
+                <a href="#" class="form-link">Terms of Service</a> and
+                <a href="#" class="form-link">Privacy Policy</a>
+              </label>
+            </div>
+            <button class="btn-primary btn-full" onclick="handleRegister()">
+              Create Account
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== BOOKING PAGE ===== -->
+    <div id="page-booking" class="page">
+      <div class="booking-container">
+        <div class="booking-header">
+          <button class="back-btn" onclick="showPage('dashboard')">
+            ← Back
+          </button>
+          <div>
+            <h1 class="booking-title">Book Appointment</h1>
+            <p class="booking-subtitle">
+              Select your vaccine and preferred slot
+            </p>
+          </div>
+        </div>
+
+        <!-- Progress Steps -->
+        <div class="progress-steps">
+          <div class="progress-step active" id="step-indicator-1">
+            <div class="step-circle">1</div>
+            <span>Vaccine</span>
+          </div>
+          <div class="progress-line"></div>
+          <div class="progress-step" id="step-indicator-2">
+            <div class="step-circle">2</div>
+            <span>Schedule</span>
+          </div>
+          <div class="progress-line"></div>
+          <div class="progress-step" id="step-indicator-3">
+            <div class="step-circle">3</div>
+            <span>Confirm</span>
+          </div>
+        </div>
+
+        <!-- Step 1: Vaccine Selection -->
+        <div id="booking-step-1" class="booking-step active-step">
+          <h2 class="step-heading">Choose Your Vaccine</h2>
+          <div class="vaccine-select-grid">
+            <div
+              class="vaccine-select-card"
+              onclick="selectVaccine(this, 'COVID-19 Booster')"
+              data-vaccine="COVID-19 Booster"
+            >
+              <div class="vs-icon">🦠</div>
+              <div class="vs-name">COVID-19 Booster</div>
+              <div class="vs-brand">Pfizer / Moderna</div>
+              <div class="vs-badge available">Available</div>
+            </div>
+            <div
+              class="vaccine-select-card"
+              onclick="selectVaccine(this, 'Influenza')"
+              data-vaccine="Influenza"
+            >
+              <div class="vs-icon">🤧</div>
+              <div class="vs-name">Influenza</div>
+              <div class="vs-brand">Seasonal Flu Shot</div>
+              <div class="vs-badge available">Available</div>
+            </div>
+            <div
+              class="vaccine-select-card"
+              onclick="selectVaccine(this, 'Hepatitis B')"
+              data-vaccine="Hepatitis B"
+            >
+              <div class="vs-icon">🧫</div>
+              <div class="vs-name">Hepatitis B</div>
+              <div class="vs-brand">3-dose Series</div>
+              <div class="vs-badge available">Available</div>
+            </div>
+            <div
+              class="vaccine-select-card"
+              onclick="selectVaccine(this, 'Typhoid')"
+              data-vaccine="Typhoid"
+            >
+              <div class="vs-icon">💊</div>
+              <div class="vs-name">Typhoid</div>
+              <div class="vs-brand">Sanofi Pasteur</div>
+              <div class="vs-badge limited">Limited</div>
+            </div>
+            <div
+              class="vaccine-select-card"
+              onclick="selectVaccine(this, 'MMR')"
+              data-vaccine="MMR"
+            >
+              <div class="vs-icon">🔬</div>
+              <div class="vs-name">MMR</div>
+              <div class="vs-brand">Measles/Mumps/Rubella</div>
+              <div class="vs-badge available">Available</div>
+            </div>
+            <div
+              class="vaccine-select-card"
+              onclick="selectVaccine(this, 'Polio')"
+              data-vaccine="Polio"
+            >
+              <div class="vs-icon">🩺</div>
+              <div class="vs-name">Polio (IPV)</div>
+              <div class="vs-brand">Booster Dose</div>
+              <div class="vs-badge available">Available</div>
+            </div>
+          </div>
+          <div class="step-actions">
+            <button
+              class="btn-primary"
+              onclick="goToStep(2)"
+              id="next-step-1"
+              disabled
+            >
+              Next: Schedule →
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Date & Time Selection -->
+        <div id="booking-step-2" class="booking-step">
+          <h2 class="step-heading">Pick Date & Time</h2>
+          <div class="schedule-grid">
+            <div class="schedule-section">
+              <label class="schedule-label">Select Date</label>
+              <input
+                type="date"
+                id="booking-date"
+                class="form-input"
+                onchange="loadTimeSlots()"
+              />
+              <label class="schedule-label" style="margin-top: 1.5rem"
+                >Select Location</label
+              >
+              <select class="form-input" id="booking-location">
+                <option value="">-- Choose a clinic --</option>
+                <option>City Health Clinic, Block 3</option>
+                <option>Rajiv Gandhi Government Hospital</option>
+                <option>Apollo Diagnostics Center</option>
+                <option>Primary Health Centre, Koramangala</option>
+              </select>
+            </div>
+            <div class="schedule-section">
+              <label class="schedule-label">Available Time Slots</label>
+              <div class="time-slots" id="time-slots">
+                <p class="no-slots">
+                  Please select a date to view available slots.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="step-actions">
+            <button class="btn-ghost" onclick="goToStep(1)">← Back</button>
+            <button
+              class="btn-primary"
+              onclick="goToStep(3)"
+              id="next-step-2"
+              disabled
+            >
+              Next: Confirm →
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: Confirmation -->
+        <div id="booking-step-3" class="booking-step">
+          <h2 class="step-heading">Confirm Appointment</h2>
+          <div class="confirm-card">
+            <div class="confirm-icon">📋</div>
+            <h3>Appointment Summary</h3>
+            <div class="confirm-details">
+              <div class="confirm-row">
+                <span class="confirm-label">Vaccine</span>
+                <span class="confirm-value" id="confirm-vaccine">—</span>
+              </div>
+              <div class="confirm-row">
+                <span class="confirm-label">Date</span>
+                <span class="confirm-value" id="confirm-date">—</span>
+              </div>
+              <div class="confirm-row">
+                <span class="confirm-label">Time</span>
+                <span class="confirm-value" id="confirm-time">—</span>
+              </div>
+              <div class="confirm-row">
+                <span class="confirm-label">Location</span>
+                <span class="confirm-value" id="confirm-location">—</span>
+              </div>
+              <div class="confirm-row">
+                <span class="confirm-label">Patient</span>
+                <span class="confirm-value" id="confirm-patient">—</span>
+              </div>
+            </div>
+            <div class="confirm-note">
+              ℹ️ Please arrive 10 minutes early with a valid ID. Bring your
+              vaccination card if applicable.
+            </div>
+          </div>
+          <div class="step-actions">
+            <button class="btn-ghost" onclick="goToStep(2)">← Back</button>
+            <button class="btn-primary" onclick="confirmBooking()">
+              ✅ Confirm Booking
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== DASHBOARD PAGE ===== -->
+    <div id="page-dashboard" class="page">
+      <div class="dashboard-container">
+        <div class="dashboard-sidebar">
+          <div
+            class="sidebar-brand"
+            onclick="showPage('home')"
+            style="cursor: pointer"
+          >
+            <span class="brand-icon">💉</span>
+            <span class="brand-name">VaxBook</span>
+          </div>
+          <nav class="sidebar-nav">
+            <a
+              href="#"
+              class="sidebar-link active"
+              onclick="switchTab('overview')"
+              >📊 Overview</a
+            >
+            <a href="#" class="sidebar-link" onclick="switchTab('appointments')"
+              >📅 Appointments</a
+            >
+            <a href="#" class="sidebar-link" onclick="switchTab('history')"
+              >📋 History</a
+            >
+            <a href="#" class="sidebar-link" onclick="switchTab('profile')"
+              >👤 Profile</a
+            >
+          </nav>
+          <button class="sidebar-logout" onclick="handleLogout()">
+            🚪 Logout
+          </button>
+        </div>
+
+        <div class="dashboard-main">
+          <!-- Overview Tab -->
+          <div id="tab-overview" class="tab-content active-tab">
+            <div class="dash-header">
+              <div>
+                <h1 id="dash-greeting">Good morning! 👋</h1>
+                <p id="dash-user-name">Welcome back, User</p>
+              </div>
+              <button class="btn-primary" onclick="showPage('booking')">
+                + Book Appointment
+              </button>
+            </div>
+            <div class="stats-row">
+              <div class="stat-card">
+                <div class="stat-card-icon">💉</div>
+                <div class="stat-card-info">
+                  <div class="stat-card-num" id="stat-total">3</div>
+                  <div class="stat-card-label">Total Vaccines</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-icon">📅</div>
+                <div class="stat-card-info">
+                  <div class="stat-card-num" id="stat-upcoming">1</div>
+                  <div class="stat-card-label">Upcoming</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-icon">✅</div>
+                <div class="stat-card-info">
+                  <div class="stat-card-num" id="stat-completed">2</div>
+                  <div class="stat-card-label">Completed</div>
+                </div>
+              </div>
+            </div>
+            <div class="dash-section-title">Upcoming Appointments</div>
+            <div id="upcoming-appointments" class="appointments-list"></div>
+            <div class="dash-section-title" style="margin-top: 2rem">
+              Recent Activity
+            </div>
+            <div class="activity-list">
+              <div class="activity-item">
+                <div class="activity-dot green"></div>
+                <div class="activity-info">
+                  <strong>COVID-19 Booster completed</strong>
+                  <span>Feb 14, 2025 · City Health Clinic</span>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-dot green"></div>
+                <div class="activity-info">
+                  <strong>Influenza vaccine completed</strong>
+                  <span>Nov 10, 2024 · Apollo Diagnostics</span>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-dot blue"></div>
+                <div class="activity-info">
+                  <strong>Account created</strong>
+                  <span>Oct 1, 2024</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Appointments Tab -->
+          <div id="tab-appointments" class="tab-content">
+            <div class="dash-header">
+              <h1>My Appointments</h1>
+              <button class="btn-primary" onclick="showPage('booking')">
+                + New Booking
+              </button>
+            </div>
+            <div id="all-appointments" class="appointments-list"></div>
+          </div>
+
+          <!-- History Tab -->
+          <div id="tab-history" class="tab-content">
+            <div class="dash-header">
+              <h1>Vaccination History</h1>
+            </div>
+            <div class="history-table-wrapper">
+              <table class="history-table">
+                <thead>
+                  <tr>
+                    <th>Vaccine</th>
+                    <th>Date</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="history-tbody">
+                  <tr>
+                    <td>COVID-19 Booster</td>
+                    <td>Feb 14, 2025</td>
+                    <td>City Health Clinic</td>
+                    <td><span class="badge-status green">Completed</span></td>
+                  </tr>
+                  <tr>
+                    <td>Influenza</td>
+                    <td>Nov 10, 2024</td>
+                    <td>Apollo Diagnostics Center</td>
+                    <td><span class="badge-status green">Completed</span></td>
+                  </tr>
+                  <tr>
+                    <td>Hepatitis B (Dose 1)</td>
+                    <td>Mar 5, 2024</td>
+                    <td>Primary Health Centre</td>
+                    <td><span class="badge-status green">Completed</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Profile Tab -->
+          <div id="tab-profile" class="tab-content">
+            <div class="dash-header">
+              <h1>My Profile</h1>
+            </div>
+            <div class="profile-card">
+              <div class="profile-avatar" id="profile-avatar">JD</div>
+              <div class="profile-info">
+                <h2 id="profile-name">John Doe</h2>
+                <p id="profile-email">john.doe@email.com</p>
+              </div>
+            </div>
+            <div class="profile-form">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label>First Name</label>
+                  <input class="form-input" id="pf-fname" value="John" />
+                </div>
+                <div class="form-group">
+                  <label>Last Name</label>
+                  <input class="form-input" id="pf-lname" value="Doe" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input
+                  class="form-input"
+                  id="pf-email"
+                  value="john.doe@email.com"
+                />
+              </div>
+              <div class="form-group">
+                <label>Phone</label>
+                <input
+                  class="form-input"
+                  id="pf-phone"
+                  value="+91 9876543210"
+                />
+              </div>
+              <div class="form-group">
+                <label>Date of Birth</label>
+                <input
+                  class="form-input"
+                  type="date"
+                  id="pf-dob"
+                  value="1995-06-15"
+                />
+              </div>
+              <button class="btn-primary" onclick="saveProfile()">
+                Save Changes
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SUCCESS MODAL ===== -->
+    <div id="success-modal" class="modal hidden">
+      <div class="modal-overlay" onclick="closeModal()"></div>
+      <div class="modal-box">
+        <div class="modal-icon">🎉</div>
+        <h2>Booking Confirmed!</h2>
+        <p id="modal-message">
+          Your vaccination appointment has been successfully booked.
+        </p>
+        <div class="modal-details" id="modal-details"></div>
+        <button
+          class="btn-primary"
+          onclick="
+            closeModal();
+            showPage('dashboard');
+          "
+        >
+          Go to Dashboard
+        </button>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
